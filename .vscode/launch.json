@@ -1,0 +1,42 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "REST server (:8080)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "go run ./cmd/rest",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "protoc",
+      "env": {}
+    },
+    {
+      "name": "gRPC server (:9090)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "go run ./cmd/grpc",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "protoc"
+    },
+    {
+      "name": "Run wrk (reserve)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "wrk -t4 -c100 -d30s -s loadtest/wrk-reserve.lua http://localhost:8080",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Run k6 (reserve)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "k6 run loadtest/k6-reserve.js",
+      "cwd": "${workspaceFolder}"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "REST + gRPC",
+      "configurations": ["REST server (:8080)", "gRPC server (:9090)"]
+    }
+  ]
+}

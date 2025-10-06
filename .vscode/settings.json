@@ -1,0 +1,17 @@
+{
+  "editor.formatOnSave": true,
+
+  // Go extension
+  "go.toolsManagement.autoUpdate": true,
+  "go.useLanguageServer": true,
+  "go.formatTool": "gofmt",
+  "go.lintTool": "staticcheck",
+  "go.testFlags": ["-v"],
+
+  // Language-specific editor settings for Go
+  "[go]": {
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit" // <-- string, not boolean
+    }
+  }
+}

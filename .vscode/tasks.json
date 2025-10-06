@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "protoc",
+      "type": "shell",
+      "command": "protoc --go_out=. --go-grpc_out=. api/inventory.proto",
+      "problemMatcher": []
+    },
+    {
+      "label": "run REST",
+      "type": "shell",
+      "command": "go run ./cmd/rest",
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "run gRPC",
+      "type": "shell",
+      "command": "go run ./cmd/grpc",
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "wrk reserve",
+      "type": "shell",
+      "command": "wrk -t4 -c100 -d30s -s loadtest/wrk-reserve.lua http://localhost:8080"
+    },
+    {
+      "label": "k6 reserve",
+      "type": "shell",
+      "command": "k6 run loadtest/k6-reserve.js"
+    }
+  ]
+}

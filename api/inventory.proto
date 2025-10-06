@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package api;
+
+option go_package = "inventory/api;api";
+
+service Inventory {
+  rpc Reserve(ReserveRequest) returns (ReserveResponse);
+  rpc Allocate(AllocateRequest) returns (StatusResponse);
+  rpc Release(ReleaseRequest) returns (StatusResponse);
+  rpc GetStock(StockRequest) returns (StockResponse);
+}
+
+message ReserveRequest {
+  string sku = 1;
+  int32 qty = 2;
+  int32 ttl_seconds = 3;
+}
+
+message ReserveResponse {
+  string reservation_id = 1;
+  string status = 2;
+  string expires_at = 3;
+}
+
+message AllocateRequest {
+  string reservation_id = 1;
+}
+
+message ReleaseRequest {
+  string reservation_id = 1;
+}
+
+message StatusResponse {
+  string status = 1;
+}
+
+message StockRequest {
+  string sku = 1;
+}
+
+message StockResponse {
+  string sku = 1;
+  int32 available = 2;
+  int32 reserved = 3;
+  int32 allocated = 4;
+}
